@@ -1,0 +1,51 @@
+﻿@model Project2.Models.QUAN_TRI
+
+@{
+    ViewBag.Title = "Create";
+}
+
+<h2>Thêm mới tài khoản</h2>
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    <div class="form-group">
+        <label class="control-label col-md-2 mb-1" for="Maloai">
+            TaiKhoan
+        </label>
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.TaiKhoan, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.TaiKhoan, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+        <div class="form-group">
+           <label class="control-label col-md-2 mb-1" for="Maloai">
+               Mật khẩu
+           </label>
+                @Html.EditorFor(model => model.MatKhau, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.MatKhau, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+    <div class="form-group">
+            <label class="control-label col-md-2 mb-1" for="Maloai">
+                Trạng thái
+            </label>
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.TrangThai, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.TrangThai, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Ghi lại" class="btn btn primary my-2" />
+                @Html.ActionLink("Quay lại", "Index", new { @class = "btn btn-secondary" })
+            </div>
+        </div>
+}

@@ -1,0 +1,45 @@
+﻿@model IEnumerable<Project2.Models.LOAI_SAN_PHAM>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2 class="text-center">Danh sách loại sản phẩm</h2>
+
+<p>
+    @Html.ActionLink("Thêm mới", "Create", null, new { @class = "btn btn-primary" })
+</p>
+<table class="table">
+    <tr>
+        <th>
+           Mã loại
+        </th>
+        <th>
+           Tên loại
+        </th>
+        <th>
+            Trạng thái
+        </th>
+        <th>Chức năng</th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.MaLoai)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TenLoai)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TrangThai)
+        </td>
+        <td>
+            @Html.ActionLink("Sửa", "Edit", new { id = item.ID }, new { @class = "btn btn-success" })) |
+            @Html.ActionLink("Chi tiết", "Details", new { id = item.ID }, new { @class = "btn btn-info" }) |
+            @Html.ActionLink("Xóa", "Delete", new { id = item.ID }, new { @class = "btn btn-danger" })
+        </td>
+    </tr>
+}
+
+</table>
